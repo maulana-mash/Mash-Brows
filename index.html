@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mash Brows</title>
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/app.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Top Classic Minimalist Chrome (84px total: 38px Tabs + 46px Omnibox) -->
+      <header class="browser-chrome" id="browser-chrome">
+        <!-- Row 1: Tab Strip & Window Controls -->
+        <div class="tab-strip" data-tauri-drag-region>
+          <div class="brand-mark" title="Mash Brows">
+            <img
+              src="/src/assets/mash-brow-icon.png"
+              alt="Logo Mash Brows"
+              width="20"
+              height="20"
+              fetchpriority="high"
+              class="brand-img"
+            />
+            <span class="brand-wordmark">Mash Brows</span>
+          </div>
+
+          <div class="tabs-scroll" id="tabs-list" role="tablist" aria-label="Tab Browser"></div>
+
+          <button
+            class="icon-btn new-tab-btn"
+            id="btn-new-tab"
+            type="button"
+            title="Tab Baru (Ctrl+T)"
+            aria-label="Tab Baru"
+          ></button>
+
+          <div class="drag-spacer" data-tauri-drag-region></div>
+
+          <div class="window-controls">
+            <button class="win-btn" id="win-min" type="button" title="Perkecil" aria-label="Perkecil"></button>
+            <button class="win-btn" id="win-max" type="button" title="Perbesar" aria-label="Perbesar"></button>
+            <button class="win-btn win-close" id="win-close" type="button" title="Tutup" aria-label="Tutup"></button>
+          </div>
+        </div>
+
+        <!-- Row 2: Navigation, Omnibox, Shield, Turbo Speed Pill, Extensions, Copilot, Settings -->
+        <nav class="toolbar" aria-label="Navigasi Utama Browser">
+          <div class="nav-group">
+            <button class="icon-btn" id="btn-back" type="button" title="Kembali (Alt+Left)" aria-label="Kembali"></button>
+            <button class="icon-btn" id="btn-forward" type="button" title="Maju (Alt+Right)" aria-label="Maju"></button>
+            <button class="icon-btn" id="btn-reload" type="button" title="Muat Ulang (Ctrl+R)" aria-label="Muat Ulang"></button>
+          </div>
+
+          <form class="omnibox" id="omnibox-form" autocomplete="off">
+            <button
+              class="shield-pill"
+              id="btn-shield"
+              type="button"
+              title="AdBlocker Mash Brows: Klik untuk jeda pada situs aktif"
+              aria-label="Status AdBlocker"
+            >
+              <span class="shield-icon" id="shield-icon"></span>
+              <span class="shield-count tabular" id="shield-count">0</span>
+            </button>
+
+            <label for="omnibox-input" class="sr-only">Alamat situs atau kata kunci pencarian</label>
+            <input
+              id="omnibox-input"
+              class="omnibox-input"
+              type="text"
+              spellcheck="false"
+              placeholder="Ketik alamat situs, pencarian, atau tempel link magnet:?..."
+            />
+
+            <button
+              class="omnibox-action"
+              id="btn-devtools"
+              type="button"
+              title="Inspect / DevTools (F12)"
+              aria-label="Buka DevTools"
+            ></button>
+          </form>
+
+          <div class="tools-group">
+            <button
+              class="tool-pill"
+              id="btn-downloads"
+              type="button"
+              title="Turbo Downloads & BitTorrent (Ctrl+J)"
+              aria-label="Turbo Downloads"
+            >
+              <span class="tool-icon" id="downloads-icon"></span>
+              <span class="tool-label tabular" id="downloads-speed-label">Downloads</span>
+            </button>
+
+            <button
+              class="icon-btn"
+              id="btn-vpn"
+              type="button"
+              title="VPN, WireGuard & DNS Terenkripsi (DoH)"
+              aria-label="VPN dan Privasi"
+            ></button>
+
+            <button
+              class="icon-btn"
+              id="btn-extensions"
+              type="button"
+              title="Ekstensi Chrome (.crx / Unpacked)"
+              aria-label="Ekstensi Chrome"
+            ></button>
+
+            <button
+              class="tool-pill ai-pill"
+              id="btn-ai"
+              type="button"
+              title="Mash Brows Copilot (Ctrl+Shift+A)"
+              aria-label="Panel Copilot"
+            >
+              <span class="tool-icon" id="ai-icon"></span>
+              <span class="tool-label">Copilot</span>
+            </button>
+
+            <button
+              class="icon-btn settings-btn"
+              id="btn-settings"
+              type="button"
+              title="Pengaturan Mash Brows"
+              aria-label="Pengaturan"
+            ></button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Workspace Body: Left Internal Viewport + Right Collapsible Drawer -->
+      <main class="workspace-body">
+        <section class="internal-stage" id="internal-stage" aria-live="polite"></section>
+
+        <aside class="side-drawer hidden" id="side-drawer" aria-label="Panel Samping Mash Brows"></aside>
+      </main>
+
+      <!-- Lightweight Toast Stack -->
+      <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+[package]
+name = "mash-brows"
+version = "0.1.0"
+description = "Mash Brows: Lightweight Rust and Tauri desktop browser with multi-segment HTTP downloader, BitTorrent, AdBlocker, Chrome extensions, and local Copilot"
+authors = ["Mash Maulana"]
+edition = "2024"
+
+[lib]
+name = "mash_brow_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["unstable", "devtools"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "stream", "gzip", "deflate", "socks"] }
+librqbit = { version = "9.1", default-features = false, features = ["rust-tls"] }
+axum = "0.8"
+futures = "0.3"
+parking_lot = "0.12"
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+dirs = "6"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+anyhow = "1"
+rand = "0.10"
+rfd = "0.15"
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows-core = "0.62"
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
